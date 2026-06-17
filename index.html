@@ -95,6 +95,9 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            future: {
+                hoverOnlyWhenSupported: true,
+            },
             theme: {
                 extend: {
                     colors: {
@@ -205,8 +208,11 @@
             opacity: 0.6;
             transition: opacity 0.2s;
         }
-        input[type="date"]::-webkit-calendar-picker-indicator:hover {
-            opacity: 1;
+        
+        @media (hover: hover) and (pointer: fine) {
+            input[type="date"]::-webkit-calendar-picker-indicator:hover {
+                opacity: 1;
+            }
         }
     </style>
 </head>
