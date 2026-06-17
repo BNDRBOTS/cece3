@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overscroll-none">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Phoenix Tiny Home Community | Relaxing Desert Stays</title>
+    
+    <!-- Robust SEO -->
+    <meta name="description" content="Enjoy a peaceful getaway in our custom-designed desert micro-homes. A perfect, quiet escape in the heart of Phoenix with premium amenities. Book your stay today.">
+    <meta name="keywords" content="Phoenix tiny homes, cozy desert stays, unique lodging Arizona, peaceful desert retreat, book a tiny home, Phoenix vacation rental, micro-homes Arizona">
+    <meta name="author" content="Phoenix Tiny Home Community">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://phoenixtinyhomes.com/">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:site_name" content="Phoenix Tiny Home Community">
+    <meta property="og:title" content="Phoenix Tiny Home Community | Relaxing Desert Stays">
+    <meta property="og:description" content="Experience the quiet beauty of the desert. Custom micro-homes with high-speed Wi-Fi, full climate control, and private firepits. Ready for your visit.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://phoenixtinyhomes.com/">
+    <meta property="og:image" content="https://r2-uploader-production.up.railway.app/files/621c7841-31dd-4b9d-8ebb-7c54e4178afa.jpeg">
+    <meta property="og:image:alt" content="Exterior of a custom tiny home in the Phoenix desert">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Phoenix Tiny Home Community | Relaxing Desert Stays">
+    <meta name="twitter:description" content="Experience the quiet beauty of the desert. Custom micro-homes, ready for your visit.">
+    <meta name="twitter:image" content="https://r2-uploader-production.up.railway.app/files/621c7841-31dd-4b9d-8ebb-7c54e4178afa.jpeg">
+
+    <!-- Critical Performance Optimizations: DNS, Connection, and LCP Preloading -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preconnect" href="https://r2-uploader-production.up.railway.app" crossorigin>
+    <link rel="dns-prefetch" href="https://r2-uploader-production.up.railway.app">
+    <link rel="preload" href="https://r2-uploader-production.up.railway.app/files/621c7841-31dd-4b9d-8ebb-7c54e4178afa.jpeg" as="image" fetchpriority="high">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LodgingBusiness",
+      "name": "Phoenix Tiny Home Community",
+      "description": "Custom micro-homes offering a peaceful, comfortable desert experience with premium amenities.",
+      "url": "https://phoenixtinyhomes.com/",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Central Phoenix",
+        "addressLocality": "Phoenix",
+        "addressRegion": "AZ",
+        "postalCode": "85001",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "33.4484",
+        "longitude": "-112.0740"
+      },
+      "telephone": "+1-555-0198",
+      "priceRange": "$$",
+      "image": "https://r2-uploader-production.up.railway.app/files/621c7841-31dd-4b9d-8ebb-7c54e4178afa.jpeg",
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "High-Speed Starlink Wi-Fi",
+          "value": "True"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Full Climate Control",
+          "value": "True"
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Private Desert Firepit & Patio",
+          "value": "True"
+        }
+      ]
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        asphalt: '#1A1A1A',
+                        sand: '#ECE8D9',
+                        gold: '#F2B705',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Menlo', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #ECE8D9;
+            --text-color: #1A1A1A;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.8s ease, color 0.8s ease;
+        }
+
+        /* Shadow Wave State Management */
+        .bg-wave-container {
+            opacity: 0.05;
+            transition: opacity 0.8s ease;
+        }
+        :root.night-mode .bg-wave-container {
+            opacity: 0.5;
+        }
+
+        @supports (animation-timeline: scroll()) {
+            :root {
+                animation: timeOfDay linear both;
+                animation-timeline: scroll();
+                transition: none;
+            }
+            .bg-wave-container {
+                animation: timeOfDayWave linear both;
+                animation-timeline: scroll();
+                transition: none;
+            }
+            @keyframes timeOfDay {
+                0%, 15% {
+                    background-color: #ECE8D9;
+                    color: #1A1A1A;
+                }
+                85%, 100% {
+                    background-color: #1A1A1A;
+                    color: #ECE8D9;
+                }
+            }
+            @keyframes timeOfDayWave {
+                0%, 15% { opacity: 0.05; }
+                85%, 100% { opacity: 0.5; }
+            }
+        }
+
+        /* Polyfill classes */
+        :root.night-mode {
+            --bg-color: #1A1A1A;
+            --text-color: #ECE8D9;
+        }
+
+        ::selection {
+            background-color: #F2B705;
+            color: #1A1A1A;
+        }
+
+        .fluid-heading {
+            font-size: clamp(3.5rem, 10vw + 1rem, 9rem);
+            line-height: 0.85;
+            letter-spacing: -0.04em;
+        }
+
+        /* Deep Shadow Waves Physics */
+        @keyframes shadowDrift1 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-3vw, 4vh) scale(1.05); }
+        }
+        @keyframes shadowDrift2 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(4vw, -2vh) scale(1.1); }
+        }
+        @keyframes shadowDrift3 {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(-2vw, -4vh) scale(1.08); }
+        }
+        
+        .bg-wave {
+            position: absolute;
+            top: -50vh; left: -50vw; 
+            width: 200vw; height: 200vh;
+            filter: blur(120px);
+            will-change: transform;
+        }
+        .bg-wave-1 {
+            background: radial-gradient(circle at 35% 35%, #000 0%, transparent 45%);
+            animation: shadowDrift1 20s infinite alternate ease-in-out;
+        }
+        .bg-wave-2 {
+            background: radial-gradient(circle at 65% 65%, #000 0%, transparent 50%);
+            animation: shadowDrift2 24s infinite alternate ease-in-out;
+        }
+        .bg-wave-3 {
+            background: radial-gradient(circle at 50% 60%, #000 0%, transparent 55%);
+            animation: shadowDrift3 28s infinite alternate-reverse ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans min-h-[100dvh] w-full selection:bg-gold selection:text-asphalt overflow-x-hidden overscroll-none">
+
+    <!-- Deep Shadow Waves Background -->
+    <div class="fixed inset-0 z-[-1] pointer-events-none overflow-hidden mix-blend-multiply bg-wave-container">
+        <div class="bg-wave bg-wave-1"></div>
+        <div class="bg-wave bg-wave-2"></div>
+        <div class="bg-wave bg-wave-3"></div>
+    </div>
+
+    <header class="fixed top-0 w-full p-4 md:p-6 mix-blend-difference text-sand z-50 flex justify-between items-center pointer-events-none">
+        <div class="font-black tracking-tighter text-lg md:text-xl uppercase pointer-events-auto">PHX // TH</div>
+        <nav class="flex gap-4 md:gap-8 font-mono font-bold text-[10px] md:text-xs uppercase tracking-widest pointer-events-auto items-center">
+            <a href="#vision" class="hover:text-gold transition-colors hidden sm:block" aria-label="Skip to Our Story">Story</a>
+            <a href="#dwellings" class="hover:text-gold transition-colors hidden sm:block" aria-label="Skip to Our Homes">Homes</a>
+            <a href="#book" class="border border-sand px-4 py-2 hover:bg-sand hover:text-asphalt transition-colors" aria-label="Skip to Booking Section">Reserve</a>
+        </nav>
+    </header>
+
+    <main class="w-full">
+        <section class="min-h-[100dvh] pt-32 pb-16 px-4 md:px-12 max-w-[100rem] mx-auto flex items-center">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12 w-full items-center">
+                
+                <div class="md:col-span-6 flex flex-col justify-center">
+                    <span class="block font-mono text-xs uppercase tracking-widest mb-6 opacity-60 border-l-2 border-gold pl-3">Central Phoenix, AZ</span>
+                    <h1 class="font-black uppercase fluid-heading text-current mb-8 relative z-10">
+                        Find your<br>
+                        peace in<br>
+                        <span class="text-gold">Phoenix.</span>
+                    </h1>
+                    <div class="flex items-center gap-4 font-mono text-[10px] md:text-xs uppercase tracking-widest font-bold relative z-10">
+                        <span class="flex items-center gap-2"><div class="w-2 h-2 bg-gold rounded-full animate-pulse"></div> Accepting Reservations</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-6">
+                    <figure class="group w-full aspect-square overflow-hidden rounded-sm relative bg-asphalt/10 pointer-events-auto shadow-xl hover:-translate-y-2 hover:shadow-2xl transition-all duration-700">
+                        <img src="https://r2-uploader-production.up.railway.app/files/621c7841-31dd-4b9d-8ebb-7c54e4178afa.jpeg" 
+                             alt="Exterior shot of a beautiful tiny home in the desert" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                             loading="eager"
+                             fetchpriority="high"
+                             decoding="async">
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section id="vision" class="py-24 md:py-32 px-4 md:px-12 max-w-[100rem] mx-auto relative scroll-trigger">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-16 items-center">
+                
+                <div class="md:col-span-5 md:col-start-2 order-2 md:order-1">
+                    <figure class="group w-full aspect-square overflow-hidden rounded-full relative bg-asphalt/10 pointer-events-auto shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-700">
+                        <img src="https://r2-uploader-production.up.railway.app/files/485654c1-f53d-4f42-9faa-ef9f84505a3f.jpeg" 
+                             alt="Interior shot showing cozy wood details and soft light" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                             loading="lazy"
+                             decoding="async">
+                    </figure>
+                </div>
+
+                <div class="md:col-span-5 md:col-start-8 flex flex-col justify-center order-1 md:order-2 relative z-10">
+                    <span class="block font-mono text-xs uppercase tracking-widest mb-4 opacity-60">The Experience</span>
+                    <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-8 leading-none">
+                        Comfortable<br>micro-homes.
+                    </h2>
+                    <p class="text-base md:text-lg font-medium leading-relaxed opacity-80 max-w-lg mb-8">
+                        We built these homes to help you slow down. Each space is carefully designed to bring the beauty of the desert inside, giving you a cozy, private place to recharge right here in the heart of the city.
+                    </p>
+                    <a href="#book" class="inline-flex w-fit items-center gap-4 text-xs font-mono uppercase tracking-widest font-bold border-b-2 border-current pb-2 hover:text-gold hover:border-gold transition-colors" aria-label="Scroll to booking section">
+                        Review availability
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12 mt-24 md:mt-32 pt-16 border-t border-current/20 font-mono text-[10px] md:text-xs uppercase tracking-widest opacity-80 relative z-10" id="details">
+                <div class="flex flex-col gap-4">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+                    <span>High-Speed<br>Starlink Wi-Fi</span>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <span>Full Climate<br>Control (AC/Heat)</span>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.879 16.121A3 3 0 1012.015 11L11 14H9c0 .768.293 1.536.879 2.121z"/></svg>
+                    <span>Private Desert<br>Firepit & Patio</span>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span>Premium Linens<br>& Kitchenette</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="dwellings" class="py-24 md:py-32 px-4 md:px-12 max-w-[100rem] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div class="md:col-span-10 md:col-start-2">
+                    <figure class="group w-full aspect-[4/3] md:aspect-[3/2] overflow-hidden rounded-sm relative bg-asphalt/10 pointer-events-auto shadow-2xl hover:-translate-y-2 transition-all duration-700">
+                        <img src="https://r2-uploader-production.up.railway.app/files/362f9b68-13d3-40a7-ad31-5aa7e492af29.jpeg" 
+                             alt="A cozy, modern tiny home in a peaceful setting" 
+                             class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-100"
+                             loading="lazy"
+                             decoding="async">
+                    </figure>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="book" class="w-full bg-gold text-asphalt mt-16 border-t-[16px] border-asphalt relative z-10">
+        <div class="max-w-[100rem] mx-auto px-4 md:px-12 py-24 md:py-32">
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16 mb-24">
+                <div class="md:col-span-5 flex flex-col justify-center">
+                    <div class="flex items-center gap-2 mb-8 text-xs font-mono font-bold uppercase tracking-widest text-asphalt">
+                        <div class="flex gap-1 text-asphalt">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        </div>
+                        <span>4.9/5 Guest Rating</span>
+                    </div>
+                    <h3 class="text-5xl md:text-8xl font-black uppercase tracking-tighter leading-none mb-6 text-asphalt">Plan your visit.</h3>
+                    <p class="text-lg md:text-xl font-medium opacity-80 mb-8 max-w-sm text-asphalt">We have limited space, so we recommend booking early to secure the perfect dates for your getaway.</p>
+                </div>
+
+                <div class="md:col-span-7" id="form-container">
+                    <form id="booking-form" class="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-sand p-6 md:p-8 rounded-sm border-2 border-asphalt shadow-[8px_8px_0px_#1A1A1A] transition-all hover:-translate-y-1 hover:shadow-[12px_12px_0px_#1A1A1A] duration-500" aria-label="Booking Form">
+                        
+                        <div class="flex flex-col gap-2">
+                            <label for="checkin" class="text-[10px] uppercase tracking-widest font-bold text-asphalt">Check-in</label>
+                            <input type="date" id="checkin" name="checkin" required class="p-4 bg-transparent border-2 border-asphalt text-asphalt font-mono text-sm focus:outline-none focus:ring-0 focus:bg-white transition-colors cursor-pointer w-full shadow-[2px_2px_0px_#1A1A1A]">
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+                            <label for="checkout" class="text-[10px] uppercase tracking-widest font-bold text-asphalt">Check-out</label>
+                            <input type="date" id="checkout" name="checkout" required class="p-4 bg-transparent border-2 border-asphalt text-asphalt font-mono text-sm focus:outline-none focus:ring-0 focus:bg-white transition-colors cursor-pointer w-full shadow-[2px_2px_0px_#1A1A1A]">
+                        </div>
+
+                        <div class="flex flex-col gap-2 sm:col-span-2 md:col-span-1">
+                            <label for="guests" class="text-[10px] uppercase tracking-widest font-bold text-asphalt">Guests</label>
+                            <div class="relative w-full">
+                                <select id="guests" name="guests" class="p-4 bg-transparent border-2 border-asphalt text-asphalt font-mono text-sm focus:outline-none focus:ring-0 focus:bg-white transition-colors w-full cursor-pointer appearance-none rounded-none shadow-[2px_2px_0px_#1A1A1A]">
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                </select>
+                                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-asphalt">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-2 sm:col-span-2 md:col-span-1 justify-end">
+                            <button type="submit" class="w-full bg-asphalt text-gold font-black uppercase tracking-widest text-sm p-4 hover:bg-asphalt/90 transition-all border-2 border-asphalt disabled:opacity-50 disabled:cursor-not-allowed shadow-[2px_2px_0px_#1A1A1A] active:translate-y-[2px] active:shadow-none" aria-label="Submit booking request">
+                                Send Request
+                            </button>
+                            <p id="form-error" class="text-red-600 text-[10px] font-bold uppercase tracking-widest mt-2 hidden text-center">Submission failed. Try again.</p>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-asphalt/20 pt-16 mt-16">
+                <h4 class="text-[10px] font-black uppercase tracking-widest mb-8 text-asphalt">House Guidelines & Comfort</h4>
+                <div class="columns-1 md:columns-2 lg:columns-4 gap-12 text-[10px] leading-relaxed font-mono opacity-70 text-justify text-asphalt break-words">
+                    <div class="mb-8 break-inside-avoid">
+                        <strong class="block mb-2">1. WELCOME</strong>
+                        When you book a stay with us, you are agreeing to these guidelines. We are happy to host you and want to ensure everyone has a wonderful, peaceful time.
+                    </div>
+                    <div class="mb-8 break-inside-avoid">
+                        <strong class="block mb-2">2. DESERT SAFETY</strong>
+                        The desert is a beautiful but wild place. Please be mindful of the environment, including local weather, native plants, and wildlife.
+                    </div>
+                    <div class="mb-8 break-inside-avoid">
+                        <strong class="block mb-2">3. CANCELLATIONS</strong>
+                        We offer a 48-hour window after booking to make changes. After that, your dates are set, and we cannot offer refunds for cancellations.
+                    </div>
+                    <div class="mb-8 break-inside-avoid">
+                        <strong class="block mb-2">4. CARE FOR THE HOME</strong>
+                        Our homes are carefully crafted. We ask that you treat the space, fixtures, and furniture with care so the next guest can enjoy it.
+                    </div>
+                    <div class="mb-8 break-inside-avoid">
+                        <strong class="block mb-2">5. QUIET HOURS</strong>
+                        To help everyone enjoy the peaceful nature of our community, we observe strict quiet hours from 9:00 PM onwards.
+                    </div>
+                    <div class="mb-8 break-inside-avoid">
+                        <strong class="block mb-2">6. PHOTOGRAPHY</strong>
+                        You are welcome to take photos for your personal memories! For commercial shoots, please contact us first to arrange a permit.
+                    </div>
+                    <div class="mb-8 break-inside-avoid">
+                        <strong class="block mb-2">7. RESOLUTION</strong>
+                        If any concerns arise during your stay, we ask that you communicate with us so we can work together to find a friendly solution.
+                    </div>
+                    <div class="mb-8 break-inside-avoid">
+                        <strong class="block mb-2">8. UPDATES</strong>
+                        These guidelines help keep our community a relaxing environment for everyone. We look forward to welcoming you.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end gap-6 mt-24 text-[10px] font-mono font-bold uppercase tracking-widest text-asphalt text-center md:text-left">
+                <div>&copy; 2026 PHX TH. ALL RIGHTS RESERVED.</div>
+                <div class="text-center md:text-right">AZ // 33.4484° N, 112.0740° W</div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!CSS.supports('animation-timeline: scroll()')) {
+                const root = document.documentElement;
+                const trigger = document.querySelector('.scroll-trigger');
+                
+                if (trigger) {
+                    const handleScroll = () => {
+                        const triggerTop = trigger.getBoundingClientRect().top;
+                        const windowHeight = window.innerHeight;
+                        
+                        if (triggerTop < windowHeight / 2) {
+                            root.classList.add('night-mode');
+                        } else {
+                            root.classList.remove('night-mode');
+                        }
+                    };
+                    
+                    window.addEventListener('scroll', handleScroll, { passive: true });
+                    handleScroll();
+                }
+            }
+
+            const checkin = document.getElementById('checkin');
+            const checkout = document.getElementById('checkout');
+            const form = document.getElementById('booking-form');
+            const formContainer = document.getElementById('form-container');
+
+            if (checkin && checkout) {
+                checkin.addEventListener('change', (e) => {
+                    checkout.min = e.target.value;
+                    if (checkout.value && checkout.value < e.target.value) {
+                        checkout.value = e.target.value;
+                    }
+                });
+            }
+
+            if (form && formContainer) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const errorMsg = document.getElementById('form-error');
+                    const originalText = submitBtn.innerText;
+
+                    submitBtn.innerText = 'SENDING...';
+                    submitBtn.disabled = true;
+                    if (errorMsg) errorMsg.classList.add('hidden');
+
+                    try {
+                        const formData = new FormData(form);
+                        const response = await fetch('/api/bookings', {
+                            method: 'POST',
+                            headers: {
+                                'Accept': 'application/json',
+                                'Content-Type': 'application/json'
+                            },
+                            body: JSON.stringify(Object.fromEntries(formData.entries()))
+                        });
+
+                        if (!response.ok) throw new Error('Submission failed');
+
+                        formContainer.innerHTML = `
+                            <div class="bg-sand p-8 rounded-sm border-2 border-asphalt shadow-[8px_8px_0px_#1A1A1A] flex flex-col items-center justify-center text-center h-full min-h-[300px] animate-fade-in">
+                                <svg class="w-12 h-12 text-gold mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                <h4 class="text-2xl font-black uppercase tracking-tighter text-asphalt mb-2">Request Sent</h4>
+                                <p class="text-sm font-mono text-asphalt opacity-80">We have received your booking request and will be in touch shortly to confirm your dates.</p>
+                            </div>
+                        `;
+                    } catch (error) {
+                        submitBtn.innerText = originalText;
+                        submitBtn.disabled = false;
+                        if (errorMsg) errorMsg.classList.remove('hidden');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
