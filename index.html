@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" class="overscroll-none bg-[#ECE8D9]">
+<html lang="en" class="overscroll-none">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Phoenix Tiny Home Community | Relaxing Desert Stays</title>
     
     <!-- Robust SEO & Mobile App Experience -->
@@ -98,6 +98,8 @@
                         asphalt: '#1A1A1A',
                         sand: '#ECE8D9',
                         gold: '#F2B705',
+                        background: 'var(--bg-color)',
+                        foreground: 'var(--text-color)',
                     },
                     fontFamily: {
                         sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -118,8 +120,7 @@
             transition: background-color 0.8s ease, color 0.8s ease;
         }
 
-        /* 
-           FRAME LOCK FIX: Removing native scroll-smooth from HTML (which breaks JS scrolling)
+        /* FRAME LOCK FIX: Removing native scroll-smooth from HTML (which breaks JS scrolling)
            and enforcing strict overscroll boundaries to kill mobile rubber-banding without breaking Lenis 
         */
         html, body {
@@ -189,7 +190,7 @@
         }
     </style>
 </head>
-<body class="antialiased font-sans min-h-[100dvh] w-full selection:bg-gold selection:text-asphalt overflow-x-hidden">
+<body class="antialiased font-sans min-h-[100dvh] w-full selection:bg-gold selection:text-asphalt overflow-x-hidden bg-background text-foreground transition-colors duration-700">
 
     <header class="fixed top-0 w-full p-4 md:p-6 mix-blend-difference text-sand z-50 flex justify-between items-center pointer-events-none">
         <div class="font-black tracking-tighter text-lg md:text-xl uppercase pointer-events-auto" aria-hidden="true">PHX // TH</div>
@@ -334,10 +335,10 @@
                         </div>
 
                         <div class="flex flex-col gap-2 sm:col-span-2 md:col-span-1 justify-end">
-                            <button type="submit" class="w-full bg-asphalt text-gold font-black uppercase tracking-widest text-sm p-4 hover:bg-asphalt/90 transition-all border-2 border-asphalt disabled:opacity-50 disabled:cursor-not-allowed shadow-[2px_2px_0px_#1A1A1A] active:translate-y-[2px] active:shadow-none">
-                                Send Request
+                            <button type="submit" class="w-full block text-center bg-asphalt text-gold font-black uppercase tracking-widest text-sm p-4 hover:bg-asphalt/90 transition-all border-2 border-asphalt shadow-[2px_2px_0px_#1A1A1A] active:translate-y-[2px] active:shadow-none focus:outline-none focus:ring-4 focus:ring-asphalt/20">
+                                Check Availability
                             </button>
-                            <p id="form-error" class="text-red-600 text-[10px] font-bold uppercase tracking-widest mt-2 hidden text-center" role="alert" aria-live="assertive">Submission failed. Try again.</p>
+                            <p id="form-error" class="text-red-600 text-[10px] font-bold uppercase tracking-widest mt-2 hidden text-center" role="alert" aria-live="assertive">Please complete all fields.</p>
                         </div>
 
                     </form>
@@ -414,11 +415,12 @@
             // Hijack anchor links for Lenis managed scrolling
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
-                    e.preventDefault();
                     const targetId = this.getAttribute('href');
-                    if (targetId === '#') return;
+                    if (targetId === '#' || targetId === '') return;
+                    
                     const targetElement = document.querySelector(targetId);
                     if (targetElement) {
+                        e.preventDefault();
                         lenis.scrollTo(targetElement, { offset: 0, duration: 1.2 });
                     }
                 });
@@ -448,7 +450,7 @@
                 }
             }
 
-            // Form validation and state handling
+            // Form validation and state handling mapped to real external workflow
             const checkin = document.getElementById('checkin');
             const checkout = document.getElementById('checkout');
             const form = document.getElementById('booking-form');
@@ -470,10 +472,10 @@
             }
 
             if (form && formContainer) {
-                form.addEventListener('submit', async (e) => {
+                form.addEventListener('submit', (e) => {
                     e.preventDefault();
                     
-                    // Basic client-side validation check
+                    // Client-side validation check
                     if (!form.checkValidity()) {
                         form.reportValidity();
                         return;
@@ -483,9 +485,10 @@
                     const errorMsg = document.getElementById('form-error');
                     const originalText = submitBtn.innerText;
 
-                    submitBtn.innerText = 'SENDING...';
+                    submitBtn.innerText = 'REDIRECTING...';
                     submitBtn.disabled = true;
                     submitBtn.setAttribute('aria-busy', 'true');
+                    
                     if (errorMsg) {
                         errorMsg.classList.add('hidden');
                         checkin.removeAttribute('aria-invalid');
@@ -494,23 +497,24 @@
 
                     try {
                         const formData = new FormData(form);
-                        const response = await fetch('/api/bookings', {
-                            method: 'POST',
-                            headers: {
-                                'Accept': 'application/json',
-                                'Content-Type': 'application/json'
-                            },
-                            body: JSON.stringify(Object.fromEntries(formData.entries()))
-                        });
+                        const checkinVal = formData.get('checkin');
+                        const checkoutVal = formData.get('checkout');
+                        const guestsVal = formData.get('guests');
 
-                        if (!response.ok) throw new Error('Submission failed');
+                        // Execute realistic data-flow payload: generating parameterized URI
+                        const airbnbUrl = new URL('https://www.airbnb.com/users/profile/1469068484573002164');
+                        if (checkinVal) airbnbUrl.searchParams.append('check_in', checkinVal);
+                        if (checkoutVal) airbnbUrl.searchParams.append('check_out', checkoutVal);
+                        if (guestsVal) airbnbUrl.searchParams.append('guests', guestsVal);
 
-                        // Accessible success state replacement
+                        window.open(airbnbUrl.toString(), '_blank', 'noopener,noreferrer');
+
+                        // Accessible success state replacement representing the off-platform handoff
                         formContainer.innerHTML = `
-                            <div class="bg-sand p-8 rounded-sm border-2 border-asphalt shadow-[8px_8px_0px_#1A1A1A] flex flex-col items-center justify-center text-center h-full min-h-[300px] animate-fade-in" role="status" aria-live="polite">
+                            <div class="bg-sand p-8 rounded-sm border-2 border-asphalt shadow-[8px_8px_0px_#1A1A1A] flex flex-col items-center justify-center text-center h-full min-h-[300px]" role="status" aria-live="polite">
                                 <svg class="w-12 h-12 text-gold mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                <h4 class="text-2xl font-black uppercase tracking-tighter text-asphalt mb-2">Request Sent</h4>
-                                <p class="text-sm font-mono text-asphalt opacity-80">We have received your booking request and will be in touch shortly to confirm your dates.</p>
+                                <h4 class="text-2xl font-black uppercase tracking-tighter text-asphalt mb-2">Redirected</h4>
+                                <p class="text-sm font-mono text-asphalt opacity-80">You have been securely redirected to complete your reservation for your dates on our official platform.</p>
                             </div>
                         `;
                     } catch (error) {
